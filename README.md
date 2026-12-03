@@ -3,7 +3,7 @@
 ## Network Topology
 
 ### Logical Topology
-![Logical Topology](Topology/Logical_topo.svg)
+![Logical Topology](Topology/Logical_topo.png)
 
 ### Physical Topology
-![Physical Topology](Topology/Physical_topo.svg)
+![Physical Topology](Topology/Physical_topo.png)
