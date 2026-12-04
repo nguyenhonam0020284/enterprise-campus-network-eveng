@@ -55,10 +55,10 @@
 
 - **7. ACL Configuration** 
 
-	-**ACL mode: Extended**
-	-**ACL name: ACL_VLAN_10**
-	-**Packet Flow: Inbound**
-	-**Interface: Interface VLAN 10**
+	- **ACL mode: Extended**
+	- **ACL name: ACL_VLAN_10**
+	- **Packet Flow: Inbound**
+	- **Interface: Interface VLAN 10**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -79,6 +79,7 @@
 |        150        |  deny  |    IP    | 10.10.10.0 0.0.0.255 |    --  |        1.1.1.1       |      --     |      --     |
 |        160        |  deny  |    IP    | 10.10.10.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
+
 
 	- **ACL mode: Extended**
 	- **ACL name: ACL_VLAN_20**
