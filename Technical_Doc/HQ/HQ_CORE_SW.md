@@ -55,8 +55,7 @@
 
 - **7. ACL Configuration** 
 
-**ACL mode: Extended**
-**ACL name: ACL_VLAN_10**
+**ACL mode: Extended** **/** **ACL name: ACL_VLAN_10**
 **Packet Flow: Inbound**
 **Interface: Interface VLAN 10**
 
@@ -137,7 +136,8 @@
 |        220        |  deny  |    IP    | 10.10.40.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        230        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-**ACL mode: Extended** / **ACL name: ACL_VLAN_40**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_40**
 **Packet Flow: Inbound**
 **Interface: Interface VLAN 40**
 
