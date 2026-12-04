@@ -1,5 +1,5 @@
 ### HQ_CORE_SW
--**1.Port layout**
+- **1.Port layout**
 
 | Port |   1   |   3   |   5   |  7 |
 |------|:-----:|:-----:|:-----:|:--:|
@@ -9,19 +9,19 @@
 | VLAN |  999  |   30  |  999  |  1 |
 | mode | Trunk |   AC  | Trunk | Ac |
 
--**2.EthernetChannel Configuration**
+- **2.EthernetChannel Configuration**
 
 | Group |   port   | Group mode | Protocal | Vlan |
 |:-----:|:--------:|:----------:|:--------:|:----:|
 |   1   | port 5-6 |      1     |   LACP   |   1  |
 
--**3.VTP Configuration**
+- **3.VTP Configuration**
 
 | VTP Operating Mode | VTP Domain Name | VTP   Password |
 |:------------------:|:---------------:|:--------------:|
 |       Server       |        G1       |       123      |
 
--**4. VLAN Configuration**
+- **4. VLAN Configuration**
 
 | VLAN ID |  VLAN Name |  Port  |
 |:-------:|:----------:|:------:|
@@ -32,7 +32,7 @@
 |    99   | Management | Port 7 |
 |   999   |   Native   |   N/A  |
 
--**5.STP Congiuration**
+- **5.STP Congiuration**
 
 | VLAN ID | STP root primary |
 |:-------:|:----------------:|
@@ -42,7 +42,7 @@
 |    40   |    HQ-CORE-SW2   |
 |    99   |    HQ-CORE-SW1   |
 
--**6. IP Configuration**
+- **6. IP Configuration**
 
 |     Interface    | Vlan   name |   IP/Netmask   | Status |  Port  |
 |:----------------:|:-----------:|:--------------:|:------:|:------:|
@@ -53,7 +53,8 @@
 | Interface Vlan99 |  MANAGEMENT | 10.10.99.11/24 |   UP   | Port 7 |
 |  Interface G0/0  |     N/A     |  172.16.1.2/24 |   UP   | Port 1 |
 
--**7. ACL Configuration** 
+- **7. ACL Configuration** 
+
 	-**ACL mode: Extended**
 	-**ACL name: ACL_VLAN_10**
 	-**Packet Flow: Inbound**
@@ -79,10 +80,10 @@
 |        160        |  deny  |    IP    | 10.10.10.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-	-**ACL mode: Extended**
-	-**ACL name: ACL_VLAN_20**
-	-**Packet Flow: Inbound**
-	-**Interface: Interface VLAN 20**
+	- **ACL mode: Extended**
+	- **ACL name: ACL_VLAN_20**
+	- **Packet Flow: Inbound**
+	- **Interface: Interface VLAN 20**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -104,10 +105,10 @@
 |        160        |  deny  |    IP    | 10.10.20.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-	-**ACL mode: Extended**
-	-**ACL name: ACL_VLAN_40**
-	-**Packet Flow: Inbound**
-	-**Interface: Interface VLAN 40**
+	- **ACL mode: Extended**
+	- **ACL name: ACL_VLAN_40**
+	- **Packet Flow: Inbound**
+	- **Interface: Interface VLAN 40**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
