@@ -1,5 +1,5 @@
 ### HQ_CORE_SW
-- **1.Port layout**
+##- 1.Port layout
 
 | Port |   1   |   3   |   5   |  7 |
 |------|:-----:|:-----:|:-----:|:--:|
@@ -55,7 +55,8 @@
 
 - **7. ACL Configuration** 
 
-**ACL mode: Extended** **/** **ACL name: ACL_VLAN_10**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_10**
 **Packet Flow: Inbound**
 **Interface: Interface VLAN 10**
 
