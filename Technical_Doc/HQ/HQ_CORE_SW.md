@@ -55,10 +55,10 @@
 
 - **7. ACL Configuration** 
 
-- **ACL mode: Extended**
-- **ACL name: ACL_VLAN_10**
-- **Packet Flow: Inbound**
-- **Interface: Interface VLAN 10**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_10**
+**Packet Flow: Inbound**
+**Interface: Interface VLAN 10**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -81,10 +81,10 @@
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
 
-- **ACL mode: Extended**
-- **ACL name: ACL_VLAN_20**
-- **Packet Flow: Inbound**
-- **Interface: Interface VLAN 20**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_20**
+**Packet Flow: Inbound**
+**Interface: Interface VLAN 20**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -106,10 +106,10 @@
 |        160        |  deny  |    IP    | 10.10.20.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-- **ACL mode: Extended**
-- **ACL name: ACL_VLAN_40**
-- **Packet Flow: Inbound**
-- **Interface: Interface VLAN 40**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_40**
+**Packet Flow: Inbound**
+**Interface: Interface VLAN 40**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -137,10 +137,10 @@
 |        220        |  deny  |    IP    | 10.10.40.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        230        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-- **ACL mode: Extended**
-- **ACL name: ACL_VLAN_40**
-- **Packet Flow: Inbound**
-- **Interface: Interface VLAN 40**
+**ACL mode: Extended**
+**ACL name: ACL_VLAN_40**
+**Packet Flow: Inbound**
+**Interface: Interface VLAN 40**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |  Destination | D-Port/ICMP | option |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:------------:|:-----------:|:------:|
