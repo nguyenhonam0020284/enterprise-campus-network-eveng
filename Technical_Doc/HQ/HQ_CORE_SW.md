@@ -55,10 +55,10 @@
 
 - **7. ACL Configuration** 
 
-	- **ACL mode: Extended**
-	- **ACL name: ACL_VLAN_10**
-	- **Packet Flow: Inbound**
-	- **Interface: Interface VLAN 10**
+- **ACL mode: Extended**
+- **ACL name: ACL_VLAN_10**
+- **Packet Flow: Inbound**
+- **Interface: Interface VLAN 10**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -81,10 +81,10 @@
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
 
-	- **ACL mode: Extended**
-	- **ACL name: ACL_VLAN_20**
-	- **Packet Flow: Inbound**
-	- **Interface: Interface VLAN 20**
+- **ACL mode: Extended**
+- **ACL name: ACL_VLAN_20**
+- **Packet Flow: Inbound**
+- **Interface: Interface VLAN 20**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -106,10 +106,10 @@
 |        160        |  deny  |    IP    | 10.10.20.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        170        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-	- **ACL mode: Extended**
-	- **ACL name: ACL_VLAN_40**
-	- **Packet Flow: Inbound**
-	- **Interface: Interface VLAN 40**
+- **ACL mode: Extended**
+- **ACL name: ACL_VLAN_40**
+- **Packet Flow: Inbound**
+- **Interface: Interface VLAN 40**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |      Destination     | D-Port/ICMP |    option   |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:--------------------:|:-----------:|:-----------:|
@@ -137,17 +137,17 @@
 |        220        |  deny  |    IP    | 10.10.40.0 0.0.0.255 |    --  |        3.3.3.3       |      --     |      --     |
 |        230        | permit |    IP    |          any         |    --  |          any         |      --     |      --     |
 
-	-**ACL mode: Extended**
-	-**ACL name: ACL_VLAN_40**
-	-**Packet Flow: Inbound**
-	-**Interface: Interface VLAN 40**
+- **ACL mode: Extended**
+- **ACL name: ACL_VLAN_40**
+- **Packet Flow: Inbound**
+- **Interface: Interface VLAN 40**
 
 | Sequence   Number | Action | Protocol |        Source        | S-Port |  Destination | D-Port/ICMP | option |
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:------------:|:-----------:|:------:|
 |         10        | permit |    TCP   | 10.10.99.0 0.0.0.255 |    --  | 10.10.30.100 |    eq 49    |    --  |
 |         20        | permit |    IP    |          any         |    --  |      any     |      --     |    --  |
 
- -**8. HSRP**
+ - **8. HSRP**
 
 | Interface | Group | Virtual   IP | Priority | Local State | Preempt |
 |:---------:|:-----:|:------------:|:--------:|:-----------:|:-------:|
@@ -157,7 +157,7 @@
 |   Vlan40  |   40  |  10.10.40.1  |    100   |   Standby   | Enabled |
 |   Vlan99  |   99  |  10.10.99.1  |    110   |    Active   | Enabled |
 
--**9. OSPF Congiguration**
+- **9. OSPF Congiguration**
 
 | Process ID | Router   ID |   Network  | Wildcard   mask | Area |
 |:----------:|:-----------:|:----------:|:---------------:|:----:|
@@ -165,7 +165,7 @@
 |      1     | 10.10.99.11 | 172.16.1.0 |    0.0.0.255    |   0  |
 |      1     | 10.10.99.11 | 172.16.2.0 |    0.0.0.255    |   0  |
 
--**10. TACACS+**
+- **10. TACACS+**
 
 | TACACS+ server ip |        Server Name / Group       |     Source Interface    |   Key  |
 |:-----------------:|:--------------------------------:|:-----------------------:|:------:|
