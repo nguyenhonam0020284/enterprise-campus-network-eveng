@@ -1,6 +1,6 @@
 ### HQ_EDGE_R1
 
-- ** 1. IP Configuration
+- **1. IP Configuration**
 
 |    Interface    |    IP/Netmask    | Status |
 |:---------------:|:----------------:|:------:|
