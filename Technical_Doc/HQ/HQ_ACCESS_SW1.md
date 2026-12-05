@@ -1,9 +1,9 @@
 ### HQ_ACCESS_SW1
 ## 1. IP configuration
 
-|   IP/netmask   | Status |    Gateway    | Port   |
-|:--------------:|--------|:-------------:|--------|
-| 10.10.99.13/24 |   UP   | 10.10.99.1/24 | Port 4 |
+| Interface |  VLAN name |   IP/netmask   | Status |    Gateway    | Port   |
+|-----------|:----------:|:--------------:|--------|:-------------:|--------|
+| VLAN99    | MANAGEMENT | 10.10.99.13/24 |   UP   | 10.10.99.1/24 | Port 4 |
 
 ## 2. Port layout
 
