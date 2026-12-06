@@ -25,7 +25,7 @@ The lab focuses on networking, so the server is kept minimal and runs only these
 - Software: ISC DHCP Server
 - Version: 4.4.3-P1
 - Developer: Internet Systems Consortium (ISC)
-- Source: <sudo apt install isc-dhcp-server>
+- Source: sudo apt install isc-dhcp-server
 - Config file: /etc/dhcp/dhcpd.conf
 - Listening interface: ens3
 - Port: UDP 67(server) | UDP 68(client)
