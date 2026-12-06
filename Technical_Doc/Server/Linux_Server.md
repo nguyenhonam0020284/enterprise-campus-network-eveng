@@ -26,9 +26,6 @@ The lab focuses on networking, so the server is kept minimal and runs only these
 - Version: 4.4.3-P1
 - Developer: Internet Systems Consortium (ISC)
 - Source: sudo apt install isc-dhcp-server
-- Config file: /etc/dhcp/dhcpd.conf
-- Listening interface: ens3
-- Port: UDP 67(server) | UDP 68(client)
 
 | Subnet/netmask |          IP   Range         | Default router   |   DNS   |
 |:--------------:|:---------------------------:|:----------------:|:-------:|
@@ -46,7 +43,6 @@ The lab focuses on networking, so the server is kept minimal and runs only these
 - Software: `tac_plus-ng` by Marc Huber
 - Source: https://github.com/MarcJHuber/event-driven-servers
 - Version: commit `513d98041051b21df551704f229aabd0ff5108d4` (2025-10-11)
-- Listening port: TCP 49
 
 |   SERVER   IP   | Port |     Devices    | Device address   | Shared   key | Group  |    Profile    |  User |
 |:---------------:|:----:|:--------------:|:----------------:|:------------:|--------|:-------------:|:-----:|
