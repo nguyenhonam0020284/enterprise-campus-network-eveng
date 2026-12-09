@@ -44,19 +44,19 @@
 |         60        | permit |    N/A   |  10.20.99.0 0.0.0.255  |   N/A  |     any     |     N/A     |
 |         70        |  deny  |    N/A   |           any          |   N/A  |     any     |     N/A     |
 
-## 4. DHCP Snooping
+## 5. DHCP Snooping
 
 | Status |   Vlan   | Option 82 | Trusted ports |   Untrusted Ports  |
 |--------|----------|-----------|:-------------:|:------------------:|
 | Enable | 10,20,40 | Disable   |     Port1     | Port 2,3,4,5,6,7,8 |
 
-## 5. DAI
+## 6. DAI
 
 | Status |      Vlan     | Trusted   ports |  Untrusted   Ports |
 |--------|:-------------:|:---------------:|:------------------:|
 | Enable | Vlan 10,20,40 |      Port 1     | Port 2,3,4,5,6,7.8 |
 
-## 6. TACACS+
+## . TACACS+
 
 | TACACS+ server ip |        Server Name / Group       |     Source Interface    |   Key  |
 |:-----------------:|:--------------------------------:|:-----------------------:|:------:|
