@@ -1,3 +1,4 @@
+
 ### BR2_EDGE_R1
 ## 1. IP Configuration
 
@@ -51,6 +52,22 @@
 |:-----------------:|:------:|:--------:|:--------------------:|:------:|:-----------:|:-----------:|:------:|
 |         10        |  deny  |    IP    | 10.30.99.0 0.0.0.255 |   N/A  |     any     |     N/A     |   --   |
 |         20        | permit |    IP    |         any          |   N/A  |     any     |     N/A     |   --   |
+
+- **ACL mode: Standard**
+- **ACL name: MGMT_SSH**
+- **Packet Flow: Inbound**
+- **Interface: Line VTY 0 15**
+
+| Sequence   Number | Action | Protocol |         Source         | S-Port | Destination | D-Port/ICMP |
+|:-----------------:|:------:|:--------:|:----------------------:|:------:|:-----------:|:-----------:|
+|         10        | permit |    N/A   |  10.10.99.0 0.0.0.255  |   N/A  |     any     |     N/A     |
+|         20        | permit |    N/A   |  10.10.30.0 0.0.0.255  |   N/A  |     any     |     N/A     |
+|         30        | permit |    N/A   |    1.1.1.1 0.0.0..0    |   N/A  |     any     |     N/A     |
+|         40        | permit |    N/A   |      192.168.100.1     |   N/A  |     any     |     N/A     |
+|         50        | permit |    N/A   | 172.16.0.0 0.0.255.255 |   N/A  |     any     |     N/A     |
+|         60        | permit |    N/A   |  10.30.99.0 0.0.0.255  |   N/A  |     any     |     N/A     |
+|         70        |  deny  |    N/A   |           any          |   N/A  |     any     |     N/A     |
+
 
 - **ACL mode: Extended**
 - **ACL name: ACL_VLAN_10**
