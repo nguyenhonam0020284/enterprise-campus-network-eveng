@@ -38,19 +38,34 @@
 |    99   | MANAGEMENT | Port 4 |
 |   999   |   NATIVE   |   N/A  |
 
-## 5. DHCP snooping
+## 5. ACL Configuration
+
+- **ACL mode: Standard **
+- **ACL name: MGMT_SSH**
+- **Packet Flow: Inbound**
+- **Interface: Line VTY 0 15**
+
+| Sequence   Number | Action | Protocol |         Source         | S-Port | Destination | D-Port/ICMP |
+|:-----------------:|:------:|:--------:|:----------------------:|:------:|:-----------:|:-----------:|
+|         10        | permit |    N/A   |  10.10.99.0 0.0.0.255  |   N/A  |     any     |     N/A     |
+|         20        | permit |    N/A   |  10.10.30.0 0.0.0.255  |   N/A  |     any     |     N/A     |
+|         30        | permit |    N/A   |    1.1.1.1 0.0.0..0    |   N/A  |     any     |     N/A     |
+|         40        | permit |    N/A   | 172.16.0.0 0.0.255.255 |   N/A  |     any     |     N/A     |
+|         50        |  deny  |    N/A   |          any           |   N/A  |     any     |     N/A     |
+
+## 6. DHCP snooping
 
 | Status |   Vlan   | Option 82 | Trusted ports |  Untrusted Ports |
 |--------|----------|-----------|:-------------:|:----------------:|
 | Enable | 10,20,40 | Disable   |    Port1,2    | Port 3,4,5,6,7,8 |
 
-## 6. DAI
+## 7. DAI
 
 | Status |      Vlan     | Trusted ports |  Untrusted Ports |
 |--------|:-------------:|:-------------:|:----------------:|
 | Enable | Vlan 10,20,40 |    Port 1,2   | Port 3,4,5,6,7.8 |
 
-## 7. TACACS+
+## 8. TACACS+
 
 | TACACS+ server ip |        Server Name / Group       |     Source Interface    |   Key  |
 |:-----------------:|:--------------------------------:|:-----------------------:|:------:|
