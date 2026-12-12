@@ -1,4 +1,4 @@
-# EEnterprise Campus and WAN Network (EVE-NG) 
+# Enterprise Campus and WAN Network (EVE-NG) 
 ## Information
 A multi-site enterprise network designed and built in EVE-NG. The headquarters uses a redundant collapsed-core campus, and two branch offices connect to it through a DMVPN overlay across a simulated ISP. The project focuses on network design: Layer 2/Layer 3 redundancy, routing, WAN connectivity, VLAN segmentation, and traffic control between VLANs and sites.
 
@@ -22,9 +22,9 @@ A multi-site enterprise network designed and built in EVE-NG. The headquarters u
 - Controlled management access: SSH-only access restricted by source, so HQ can manage branch devices but not the other way around.
 ## Network Topology
 ### EVE_NG Topology
-![EVE_NG Topology](Topology/EVE_NG_Topo.drawio.png)
+![EVE_NG Topology](Topology/EVE_NG_Topo.png)
 ### Logical Topology
 ![Logical Topology](Topology/Logical_topo.drawio.png)
 
 ### Physical Topology
-![Physical Topology](Topology/Physical_topo.drawio.png)
+![Physical Topology](Topology/Physical_topo_1.drawio.png)
