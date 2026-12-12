@@ -1,0 +1,130 @@
+! ============================================================
+! HQ_EDGE_R1 - sanitized config (secrets replaced by placeholders)
+! Role: DMVPN hub, PPPoE client, OSPF edge for HQ
+! ============================================================
+version 15.9
+!
+hostname HQ_EDGE_R1
+!
+! ---------- AAA (TACACS+) ----------
+enable secret <ENABLE_SECRET>
+username admin privilege 15 secret <ADMIN_PASSWORD>
+!
+aaa new-model
+aaa group server tacacs+ TACACS_GR
+ server name TACACS-SERVER-VLAN30
+aaa authentication login default group TACACS_GR local
+aaa authentication login CONSOLE_LOCAL local
+aaa authorization exec default group TACACS_GR local if-authenticated
+aaa authorization commands 15 default group TACACS_GR none
+aaa accounting exec default start-stop group TACACS_GR
+aaa accounting commands 15 default start-stop group TACACS_GR
+aaa session-id common
+!
+tacacs server TACACS-SERVER-VLAN30
+ address ipv4 10.10.30.100
+ key <TACACS_KEY>
+ip tacacs source-interface Loopback0
+!
+no ip domain lookup
+ip domain name nam
+ip cef
+no ipv6 cef
+!
+! ---------- DMVPN / IPsec ----------
+crypto isakmp policy 10
+ encr aes 256
+ hash sha256
+ authentication pre-share
+ group 14
+crypto isakmp key <ISAKMP_KEY> address 0.0.0.0
+!
+crypto ipsec transform-set TS-DMVPN esp-aes 256 esp-sha256-hmac
+ mode transport
+crypto ipsec profile PROF-DMVPN
+ set transform-set TS-DMVPN
+!
+! ---------- Interfaces ----------
+interface Loopback0
+ ip address 1.1.1.1 255.255.255.255
+!
+interface Tunnel0
+ ip address 192.168.100.1 255.255.255.0
+ no ip redirects
+ ip mtu 1400
+ ip tcp adjust-mss 1360
+ ip nhrp authentication <NHRP_KEY>
+ ip nhrp network-id 1
+ ip ospf network point-to-multipoint
+ tunnel source Dialer0
+ tunnel mode gre multipoint
+ tunnel key <TUNNEL_KEY>
+ tunnel protection ipsec profile PROF-DMVPN shared
+!
+interface GigabitEthernet0/0
+ description WAN to ISP (PPPoE)
+ no ip address
+ pppoe enable group global
+ pppoe-client dial-pool-number 1
+!
+interface GigabitEthernet0/1
+ description to HQ-CORE-SW2
+ ip address 172.16.2.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface GigabitEthernet0/2
+ description to HQ-CORE-SW1
+ ip address 172.16.1.1 255.255.255.0
+ ip nat inside
+ ip virtual-reassembly in
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+!
+interface Dialer0
+ mtu 1492
+ ip address negotiated
+ ip nat outside
+ ip virtual-reassembly in
+ encapsulation ppp
+ dialer pool 1
+ ppp pap sent-username <PPPOE_USERNAME> password <PPPOE_PASSWORD>
+!
+! ---------- Routing ----------
+router ospf 1
+ router-id 1.1.1.1
+ network 1.1.1.1 0.0.0.0 area 0
+ network 10.10.0.0 0.0.255.255 area 0
+ network 172.16.0.0 0.0.255.255 area 0
+ network 192.168.100.0 0.0.0.255 area 0
+ default-information originate
+!
+ip route 0.0.0.0 0.0.0.0 Dialer0
+!
+! ---------- NAT ----------
+ip nat inside source list 99 interface Dialer0 overload
+access-list 99 deny   10.10.99.0 0.0.0.255
+access-list 99 permit any
+!
+! ---------- Management access ----------
+no ip http server
+no ip http secure-server
+!
+ip access-list standard MGMT_SSH
+ permit 1.1.1.1
+ permit 10.10.99.0 0.0.0.255
+ permit 10.10.30.0 0.0.0.255
+ permit 172.16.0.0 0.0.255.255
+ deny   any log
+!
+line con 0
+ exec-timeout 15 0
+ logging synchronous
+ login authentication CONSOLE_LOCAL
+line vty 0 15
+ access-class MGMT_SSH in
+ transport input ssh
+!
+end
