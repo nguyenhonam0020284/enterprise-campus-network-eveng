@@ -1,0 +1,74 @@
+! ============================================================
+! ISP - sanitized config (secrets replaced by placeholders)
+! Role: PPPoE Server & IP Pool Provider for HQ and Branch WAN
+! ============================================================
+version 15.9
+!
+hostname ISP
+!
+no aaa new-model
+!
+no ip domain lookup
+ip name-server 8.8.8.8
+ip cef
+no ipv6 cef
+!
+username admin privilege 15 secret <ADMIN_PASSWORD>
+username HQ_Router secret <HQ_PPPOE_PASSWORD>
+username BR_Router secret <BR_PPPOE_PASSWORD>
+!
+! ---------- PPPoE BBA Groups & Virtual Templates ----------
+bba-group pppoe HQ_GR
+ virtual-template 1
+!
+bba-group pppoe BR_GR
+ virtual-template 2
+!
+interface Loopback0
+ ip address 100.0.0.1 255.255.255.0
+!
+interface GigabitEthernet0/0
+ description To HQ_EDGE_R1 (PPPoE)
+ no ip address
+ pppoe enable group HQ_GR
+!
+interface GigabitEthernet0/1
+ description To Branch Edge (PPPoE)
+ no ip address
+ pppoe enable group BR_GR
+!
+interface GigabitEthernet0/2
+ description To Branch Edge (PPPoE)
+ no ip address
+ pppoe enable group BR_GR
+!
+interface GigabitEthernet0/3
+ description Upstream / DHCP
+ ip address dhcp
+!
+interface Virtual-Template1
+ ip unnumbered Loopback0
+ peer default ip address pool POOL_HQ
+ ppp authentication pap chap
+!
+interface Virtual-Template2
+ ip unnumbered Loopback0
+ peer default ip address pool POOL_BR
+ ppp authentication pap chap
+!
+! ---------- IP Pools & Management ----------
+ip local pool POOL_HQ 100.0.0.100
+ip local pool POOL_BR 100.0.0.10 100.0.0.20
+!
+no ip http server
+no ip http secure-server
+!
+line con 0
+ exec-timeout 0 0
+ logging synchronous
+ login local
+line vty 0 4
+ login
+ transport input none
+!
+end
