@@ -24,7 +24,7 @@
 |    3   |  HQ_CORE_SW2  |       G0/0      |      HQ-EDGE-R1     |
 |        |               |       G0/1      |    HQ_ACCESS_SW2    |
 |        |               |       G0/2      |    HQ_ACCESS_SW1    |
-|        |               |       G0/3      |     HQ_CORE_SW1     |
+|        |               |       G1/1      |     HQ_CORE_SW1     |
 |        |               |       G1/0      |     HQ_CORE_SW1     |
 |        |               |                 |                     |
 |        |               |                 |                     |

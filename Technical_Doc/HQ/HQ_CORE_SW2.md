@@ -13,7 +13,7 @@
 
 | Group |   port   | Group mode | Protocal | Vlan |
 |:-----:|:--------:|:----------:|:--------:|:----:|
-|   1   | port 4-5 |      1     |   LACP   |   1  |
+|   1   | port 5-6 |      1     |   LACP   |   1  |
 
 ## 3.VTP Configuration
 
