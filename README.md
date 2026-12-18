@@ -10,7 +10,7 @@ A multi-site enterprise network designed and built in EVE-NG. The headquarters u
 | WAN      | PPPoE to a simulated ISP, DMVPN hub-and-spoke (mGRE + IPsec)            |
 | Internet | NAT overload on each edge router                                        |
 | Routing  | OSPF area 0, default route originated by the HQ edge router             |
-| Layer 2  | VLANs, 802.1Q trunks, PVST+, LACP, DHCP snooping, DAI                   |
+| Layer 2  | VLANs, 802.1Q trunks, LACP, DHCP snooping, DAI                   |
 | Layer 3  | redundancy HSRP on the HQ core switches                                 |
 
 ## Highlights
